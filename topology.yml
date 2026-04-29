@@ -1,0 +1,125 @@
+name: identity-lab
+
+mgmt:
+  network: mgmt-net
+  ipv4-subnet: 172.20.0.0/24
+
+topology:
+  nodes:
+
+    # ── ZONE: simulated internet ─────────────────────────────────────────────
+    internet:
+      kind: linux
+      image: frrouting/frr:latest
+      mgmt-ipv4: 172.20.0.10
+      binds:
+        - configs/frr/internet.conf:/etc/frr/frr.conf
+      env:
+        TINI_SUBREAPER: 1
+
+    # ── ZONE: edge (firewall + NAT + routing) ────────────────────────────────
+    edge:
+      kind: linux
+      image: frrouting/frr:latest
+      mgmt-ipv4: 172.20.0.11
+      binds:
+        - configs/frr/edge.conf:/etc/frr/frr.conf
+        - configs/nftables/edge.nft:/etc/nftables.conf
+      env:
+        TINI_SUBREAPER: 1
+
+    # ── ZONE: DMZ (semi-trusted, public-facing services) ────────────────────
+    dmz-web:
+      kind: linux
+      image: nginx:alpine
+      mgmt-ipv4: 172.20.0.20
+      binds:
+        - configs/nginx/default.conf:/etc/nginx/conf.d/default.conf
+
+    # ── ZONE: internal core router ──────────────────────────────────────────
+    core:
+      kind: linux
+      image: frrouting/frr:latest
+      mgmt-ipv4: 172.20.0.12
+      binds:
+        - configs/frr/core.conf:/etc/frr/frr.conf
+      env:
+        TINI_SUBREAPER: 1
+
+    # ── ZONE: identity infrastructure ───────────────────────────────────────
+    ca:
+      kind: linux
+      image: smallstep/step-ca:latest
+      mgmt-ipv4: 172.20.0.30
+      binds:
+        - configs/stepca:/home/step/.step
+
+    ldap:
+      kind: linux
+      image: osixia/openldap:1.5.0
+      mgmt-ipv4: 172.20.0.31
+      env:
+        LDAP_ORGANISATION: "Lab Corp"
+        LDAP_DOMAIN: "lab.internal"
+        LDAP_ADMIN_PASSWORD: "adminpass"
+        LDAP_TLS: "false"
+
+    keycloak:
+      kind: linux
+      image: quay.io/keycloak/keycloak:24.0
+      mgmt-ipv4: 172.20.0.32
+      cmd: start-dev
+      env:
+        KEYCLOAK_ADMIN: admin
+        KEYCLOAK_ADMIN_PASSWORD: adminpass
+        KC_HTTP_PORT: "8080"
+
+    radius:
+      kind: linux
+      image: freeradius/freeradius-server:latest
+      mgmt-ipv4: 172.20.0.33
+      binds:
+        - configs/radius:/etc/freeradius/3.0
+
+    # ── ZONE: workstations (internal clients) ───────────────────────────────
+    client-a:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      mgmt-ipv4: 172.20.0.40
+      cmd: sleep infinity
+
+    client-b:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      mgmt-ipv4: 172.20.0.41
+      cmd: sleep infinity
+
+    # ── ZONE: attacker (external red-team perspective) ───────────────────────
+    attacker:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      mgmt-ipv4: 172.20.0.50
+      cmd: sleep infinity
+
+  links:
+    # internet <-> edge  (WAN transit: 10.0.0.0/30)
+    - endpoints: ["internet:eth1", "edge:eth1"]
+
+    # edge <-> dmz-web   (DMZ segment: 10.10.0.0/24)
+    - endpoints: ["edge:eth2", "dmz-web:eth1"]
+
+    # edge <-> core      (internal transit: 10.99.0.0/30)
+    - endpoints: ["edge:eth3", "core:eth1"]
+
+    # core <-> identity infrastructure  (identity segment: 10.30.0.0/24)
+    - endpoints: ["core:eth2", "ca:eth1"]
+    - endpoints: ["core:eth3", "ldap:eth1"]
+    - endpoints: ["core:eth4", "keycloak:eth1"]
+    - endpoints: ["core:eth5", "radius:eth1"]
+
+    # core <-> workstations  (corp segment: 10.20.0.0/24)
+    - endpoints: ["core:eth6", "client-a:eth1"]
+    - endpoints: ["core:eth7", "client-b:eth1"]
+
+    # internet <-> attacker  (attacker is on the "outside")
+    - endpoints: ["internet:eth2", "attacker:eth1"]

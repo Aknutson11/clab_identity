@@ -1,0 +1,79 @@
+#!/usr/sbin/nft -f
+# Edge firewall ruleset — enforces trust zone boundaries
+#
+# Zones:
+#   WAN  (eth1) — untrusted external
+#   DMZ  (eth2) — semi-trusted, reachable from WAN for specific services
+#   INT  (eth3) — trusted internal transit
+#
+# Trust model:
+#   WAN  → DMZ:  only TCP 80/443
+#   WAN  → INT:  DENY all (stateful exceptions via established/related)
+#   DMZ  → INT:  only TCP 389/636 (LDAP), TCP 8080 (Keycloak token endpoint)
+#   INT  → DMZ:  permit (internal can reach DMZ services)
+#   INT  → WAN:  permit with SNAT (masquerade)
+
+flush ruleset
+
+define WAN_IF  = eth1
+define DMZ_IF  = eth2
+define INT_IF  = eth3
+
+define DMZ_NET = 10.10.0.0/24
+define INT_NET = { 10.20.0.0/24, 10.30.0.0/24 }
+define LDAP_PORT  = { 389, 636 }
+define IDP_PORT   = 8080
+
+table inet filter {
+
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iif lo accept
+    # Allow SSH on management interface only
+    iif != { $WAN_IF } tcp dport 22 accept
+    # ICMP for reachability testing
+    icmp type echo-request accept
+    drop
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    # Allow established/related in any direction
+    ct state established,related accept
+
+    # WAN → DMZ: only HTTP/HTTPS
+    iif $WAN_IF oif $DMZ_IF tcp dport { 80, 443 } ct state new accept
+    iif $WAN_IF oif $DMZ_IF drop
+
+    # WAN → INT: block entirely (no direct access to internal)
+    iif $WAN_IF oif $INT_IF drop
+
+    # DMZ → INT: only LDAP lookups and token validation
+    # (web app in DMZ may validate tokens against Keycloak)
+    iif $DMZ_IF oif $INT_IF tcp dport $LDAP_PORT ct state new accept
+    iif $DMZ_IF oif $INT_IF tcp dport $IDP_PORT  ct state new accept
+    iif $DMZ_IF oif $INT_IF drop
+
+    # INT → DMZ: allowed (internal users can reach DMZ services)
+    iif $INT_IF oif $DMZ_IF accept
+
+    # INT → WAN: allowed (outbound)
+    iif $INT_IF oif $WAN_IF accept
+
+    drop
+  }
+
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}
+
+table ip nat {
+  chain postrouting {
+    type nat hook postrouting priority srcnat;
+    # SNAT internal traffic leaving via WAN
+    oif $WAN_IF masquerade
+  }
+}
