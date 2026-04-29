@@ -1,0 +1,56 @@
+---
+attacker:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.50
+ca:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.30
+client-a:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.40
+client-b:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.41
+core:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.12
+dmz-web:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.20
+edge:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.11
+internet:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.10
+keycloak:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.32
+ldap:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.31
+radius:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.0.33

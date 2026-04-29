@@ -1,0 +1,586 @@
+{
+  "name": "identity-lab",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "mgmt-net",
+        "bridge": "br-ac83b284095b",
+        "ipv4-subnet": "172.20.0.0/24",
+        "ipv4-gw": "172.20.0.1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "attacker": {
+      "index": "0",
+      "shortname": "attacker",
+      "longname": "clab-identity-lab-attacker",
+      "fqdn": "attacker.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/attacker",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.50",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/attacker",
+        "clab-node-longname": "clab-identity-lab-attacker",
+        "clab-node-name": "attacker",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "ca": {
+      "index": "1",
+      "shortname": "ca",
+      "longname": "clab-identity-lab-ca",
+      "fqdn": "ca.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/ca",
+      "kind": "linux",
+      "image": "smallstep/step-ca:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.30",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/ca",
+        "clab-node-longname": "clab-identity-lab-ca",
+        "clab-node-name": "ca",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client-a": {
+      "index": "2",
+      "shortname": "client-a",
+      "longname": "clab-identity-lab-client-a",
+      "fqdn": "client-a.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/client-a",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.40",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/client-a",
+        "clab-node-longname": "clab-identity-lab-client-a",
+        "clab-node-name": "client-a",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client-b": {
+      "index": "3",
+      "shortname": "client-b",
+      "longname": "clab-identity-lab-client-b",
+      "fqdn": "client-b.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/client-b",
+      "kind": "linux",
+      "image": "nicolaka/netshoot:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.41",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/client-b",
+        "clab-node-longname": "clab-identity-lab-client-b",
+        "clab-node-name": "client-b",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "core": {
+      "index": "4",
+      "shortname": "core",
+      "longname": "clab-identity-lab-core",
+      "fqdn": "core.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/core",
+      "kind": "linux",
+      "image": "frrouting/frr:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/core",
+        "clab-node-longname": "clab-identity-lab-core",
+        "clab-node-name": "core",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "dmz-web": {
+      "index": "5",
+      "shortname": "dmz-web",
+      "longname": "clab-identity-lab-dmz-web",
+      "fqdn": "dmz-web.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/dmz-web",
+      "kind": "linux",
+      "image": "nginx:alpine",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.20",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/dmz-web",
+        "clab-node-longname": "clab-identity-lab-dmz-web",
+        "clab-node-name": "dmz-web",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "edge": {
+      "index": "6",
+      "shortname": "edge",
+      "longname": "clab-identity-lab-edge",
+      "fqdn": "edge.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/edge",
+      "kind": "linux",
+      "image": "frr-edge:local",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/edge",
+        "clab-node-longname": "clab-identity-lab-edge",
+        "clab-node-name": "edge",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "internet": {
+      "index": "7",
+      "shortname": "internet",
+      "longname": "clab-identity-lab-internet",
+      "fqdn": "internet.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/internet",
+      "kind": "linux",
+      "image": "frrouting/frr:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/internet",
+        "clab-node-longname": "clab-identity-lab-internet",
+        "clab-node-name": "internet",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "keycloak": {
+      "index": "8",
+      "shortname": "keycloak",
+      "longname": "clab-identity-lab-keycloak",
+      "fqdn": "keycloak.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/keycloak",
+      "kind": "linux",
+      "image": "quay.io/keycloak/keycloak:24.0",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.32",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/keycloak",
+        "clab-node-longname": "clab-identity-lab-keycloak",
+        "clab-node-name": "keycloak",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "ldap": {
+      "index": "9",
+      "shortname": "ldap",
+      "longname": "clab-identity-lab-ldap",
+      "fqdn": "ldap.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/ldap",
+      "kind": "linux",
+      "image": "osixia/openldap:1.5.0",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.31",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/ldap",
+        "clab-node-longname": "clab-identity-lab-ldap",
+        "clab-node-name": "ldap",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 389,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 636,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "radius": {
+      "index": "10",
+      "shortname": "radius",
+      "longname": "clab-identity-lab-radius",
+      "fqdn": "radius.identity-lab.io",
+      "group": "",
+      "labdir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/radius",
+      "kind": "linux",
+      "image": "freeradius/freeradius-server:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.0.33",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "871bfd0",
+        "clab-mgmt-net-bridge": "br-ac83b284095b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/andrewknutson/clab-identity-lab/clab-identity-lab/radius",
+        "clab-node-longname": "clab-identity-lab-radius",
+        "clab-node-name": "radius",
+        "clab-node-type": "",
+        "clab-owner": "andrewknutson",
+        "clab-topo-file": "/home/andrewknutson/clab-identity-lab/topology.yml",
+        "containerlab": "identity-lab"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1812,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1813,
+          "protocol": "udp"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "internet",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:20:93:fa",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:2b:e0:94",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:27:52:0a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dmz-web",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:6a:3a:ee",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:d2:05:e7",
+          "peer": "z"
+        },
+        "z": {
+          "node": "core",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:86:68:bc",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:7e:ef:5a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "ca",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d8:92:28",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:b3:87:35",
+          "peer": "z"
+        },
+        "z": {
+          "node": "ldap",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:53:2c:2f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:24:49:c0",
+          "peer": "z"
+        },
+        "z": {
+          "node": "keycloak",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:0b:b6:e1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:22:84:21",
+          "peer": "z"
+        },
+        "z": {
+          "node": "radius",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ce:a1:18",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth6",
+          "mac": "aa:c1:ab:7f:ec:81",
+          "peer": "z"
+        },
+        "z": {
+          "node": "client-a",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:89:fe:59",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core",
+          "interface": "eth7",
+          "mac": "aa:c1:ab:da:44:dc",
+          "peer": "z"
+        },
+        "z": {
+          "node": "client-b",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:5a:43:d2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "internet",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:f9:58:1a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "attacker",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:2f:6d:9c",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

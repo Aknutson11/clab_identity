@@ -1,0 +1,31 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-identity-lab-attacker:
+          ansible_host: 172.20.0.50
+        clab-identity-lab-ca:
+          ansible_host: 172.20.0.30
+        clab-identity-lab-client-a:
+          ansible_host: 172.20.0.40
+        clab-identity-lab-client-b:
+          ansible_host: 172.20.0.41
+        clab-identity-lab-core:
+          ansible_host: 172.20.0.12
+        clab-identity-lab-dmz-web:
+          ansible_host: 172.20.0.20
+        clab-identity-lab-edge:
+          ansible_host: 172.20.0.11
+        clab-identity-lab-internet:
+          ansible_host: 172.20.0.10
+        clab-identity-lab-keycloak:
+          ansible_host: 172.20.0.32
+        clab-identity-lab-ldap:
+          ansible_host: 172.20.0.31
+        clab-identity-lab-radius:
+          ansible_host: 172.20.0.33

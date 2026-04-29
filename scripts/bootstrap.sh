@@ -35,34 +35,34 @@ docker exec "${pfx}-edge" nft -f /etc/nftables.conf || log "nftables load failed
 
 log "Configuring core router..."
 assign_ip "${pfx}-core" eth1 10.99.0.2/30
-assign_ip "${pfx}-core" eth2 10.30.0.2/24   # ca
-assign_ip "${pfx}-core" eth3 10.30.0.2/24   # ldap  (same subnet, diff ifaces)
-assign_ip "${pfx}-core" eth4 10.30.0.2/24   # keycloak
-assign_ip "${pfx}-core" eth5 10.30.0.2/24   # radius
-assign_ip "${pfx}-core" eth6 10.20.0.1/24
-assign_ip "${pfx}-core" eth7 10.20.0.1/24
+assign_ip "${pfx}-core" eth2 10.30.0.1/30   # ca
+assign_ip "${pfx}-core" eth3 10.30.0.5/30   # ldap
+assign_ip "${pfx}-core" eth4 10.30.0.9/30   # keycloak
+assign_ip "${pfx}-core" eth5 10.30.0.13/30  # radius
+assign_ip "${pfx}-core" eth6 10.20.0.1/30   # client-a
+assign_ip "${pfx}-core" eth7 10.20.0.5/30   # client-b
 docker exec "${pfx}-core" sysctl -w net.ipv4.ip_forward=1
 add_route "${pfx}-core" 0.0.0.0/0 10.99.0.1
 
 log "Configuring identity nodes..."
-assign_ip "${pfx}-ca"       eth1 10.30.0.10/24
-assign_ip "${pfx}-ldap"     eth1 10.30.0.11/24
-assign_ip "${pfx}-keycloak" eth1 10.30.0.12/24
-assign_ip "${pfx}-radius"   eth1 10.30.0.13/24
-for node in ca ldap keycloak radius; do
-  add_route "${pfx}-${node}" 0.0.0.0/0 10.30.0.1
-done
+assign_ip "${pfx}-ca"       eth1 10.30.0.2/30
+assign_ip "${pfx}-ldap"     eth1 10.30.0.6/30
+assign_ip "${pfx}-keycloak" eth1 10.30.0.10/30
+assign_ip "${pfx}-radius"   eth1 10.30.0.14/30
+add_route "${pfx}-ca"       0.0.0.0/0 10.30.0.1
+add_route "${pfx}-ldap"     0.0.0.0/0 10.30.0.5
+add_route "${pfx}-keycloak" 0.0.0.0/0 10.30.0.9
+add_route "${pfx}-radius"   0.0.0.0/0 10.30.0.13
 
 log "Configuring DMZ..."
 assign_ip "${pfx}-dmz-web" eth1 10.10.0.10/24
 add_route "${pfx}-dmz-web" 0.0.0.0/0 10.10.0.1
 
 log "Configuring workstations..."
-assign_ip "${pfx}-client-a" eth1 10.20.0.100/24
-assign_ip "${pfx}-client-b" eth1 10.20.0.101/24
-for node in client-a client-b; do
-  add_route "${pfx}-${node}" 0.0.0.0/0 10.20.0.1
-done
+assign_ip "${pfx}-client-a" eth1 10.20.0.2/30
+assign_ip "${pfx}-client-b" eth1 10.20.0.6/30
+add_route "${pfx}-client-a" 0.0.0.0/0 10.20.0.1
+add_route "${pfx}-client-b" 0.0.0.0/0 10.20.0.5
 
 log "Configuring attacker..."
 assign_ip "${pfx}-attacker" eth1 10.0.1.2/30

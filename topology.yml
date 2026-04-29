@@ -20,7 +20,7 @@ topology:
     # ── ZONE: edge (firewall + NAT + routing) ────────────────────────────────
     edge:
       kind: linux
-      image: frrouting/frr:latest
+      image: frr-edge:local
       mgmt-ipv4: 172.20.0.11
       binds:
         - configs/frr/edge.conf:/etc/frr/frr.conf
